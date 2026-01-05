@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Fuzzy Sugeno AC</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=999">
+</head>
+<body>
+
+<div class="card">
+    <div class="icon-ac">
+        <i class="fas fa-snowflake"></i>
+    </div>
+
+    <h2>Sistem Pengaturan Suhu AC</h2>
+
+    <form method="POST">
+        <label><i class="fas fa-temperature-high"></i> Suhu Ruangan (°C)</label>
+        <input type="number" step="0.1" name="suhu" required>
+
+        <label><i class="fas fa-ruler-combined"></i> Luas Ruangan (m²)</label>
+        <input type="number" step="0.1" name="luas" required>
+
+        <label><i class="fas fa-users"></i> Jumlah Orang</label>
+        <input type="number" name="orang" required>
+
+        <button type="submit">
+            <i class="fas fa-calculator"></i> Hitung Suhu AC
+        </button>
+    </form>
+
+    {% if hasil %}
+    <div class="hasil">
+        <i class="fas fa-wind"></i>
+        Rekomendasi Suhu AC:
+        <strong>{{ hasil }} °C</strong>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
